@@ -53,12 +53,15 @@ setopt incappendhistory     # incrementally add items to HISTFILE
 setopt share_history        # share history between sessions ???
 #}}}
 
-#2026-07-16 GNU dircolors is named gdircolors when installed via Homebrew.
-#eval "$(dircolors -b $HOME/GitHub/LS_COLORS/LS_COLORS)"
-if command -v gdircolors >/dev/null 2>&1; then
-    eval "$(gdircolors -b "$HOME/GitHub/LS_COLORS/LS_COLORS")"
-elif command -v dircolors >/dev/null 2>&1; then
-    eval "$(dircolors -b "$HOME/GitHub/LS_COLORS/LS_COLORS")"
+# 2026-07-27: load shared LS_COLORS only when both the file and dircolors command exist.#
+LS_COLORS_FILE="$HOME/GitHub/LS_COLORS/LS_COLORS"
+
+if [[ -f "$LS_COLORS_FILE" ]]; then
+    if command -v gdircolors >/dev/null 2>&1; then
+        eval "$(gdircolors -b "$LS_COLORS_FILE")"
+    elif command -v dircolors >/dev/null 2>&1; then
+        eval "$(dircolors -b "$LS_COLORS_FILE")"
+    fi
 fi
 
 # LS_COLORS='no=00;37:fi=00:di=00;33:ln=04;36:pi=40;33:so=01;35:bd=40;33;01:'

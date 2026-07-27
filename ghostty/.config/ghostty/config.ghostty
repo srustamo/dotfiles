@@ -1,0 +1,87 @@
+# Ghostty counterpart to:
+# ~/dotfiles/wezterm/.config/wezterm/wezterm.lua
+
+# Font and Solarized Light
+font-family = "Iosevka Nerd Font Mono"
+font-size = 14
+# theme = "Builtin Solarized Light"
+theme = iTerm2 Solarized Light
+
+# Approximate WezTerm's default one-cell horizontal and half-cell vertical padding
+window-padding-x = 8
+window-padding-y = 7
+window-padding-balance = true
+
+# WezTerm starts at 200 x 50 and maximizes the first GUI window
+window-width = 200
+window-height = 50
+maximize = true
+window-save-state = never
+
+# Ghostty's macOS tabs must live in the titlebar; they cannot be placed at the bottom
+macos-titlebar-style = tabs
+macos-window-buttons = hidden
+window-decoration = auto
+
+# Match the quiet terminal behavior
+bell-features = false
+scrollbar = never
+resize-overlay = never
+copy-on-select = false
+confirm-close-surface = false
+
+# Match WezTerm's steady block cursor while retaining the rest of shell integration
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor
+
+# Match the current WezTerm compatibility and macOS Option-key choices
+term = xterm-256color
+macos-option-as-alt = false
+
+# ---------------------------------------------------------------------------
+# Ctrl-A leader bindings
+#
+# Unlike WezTerm's 2-second leader, Ghostty's sequence prefix has no timeout.
+# Ctrl-A followed by an unbound key is forwarded to the terminal application.
+# ---------------------------------------------------------------------------
+
+# Splits: Ctrl-A | and Ctrl-A -
+keybind = ctrl+a>shift+backslash=new_split:right
+keybind = ctrl+a>minus=new_split:down
+
+# Zoom, tabs, close, and tab rename
+keybind = ctrl+a>z=toggle_split_zoom
+keybind = ctrl+a>c=new_tab
+keybind = ctrl+a>p=previous_tab
+keybind = ctrl+a>n=next_tab
+keybind = ctrl+a>x=close_surface
+keybind = ctrl+a>comma=prompt_tab_title
+
+# Ctrl-A Ctrl-A sends a literal Ctrl-A
+keybind = ctrl+a>ctrl+a=text:\x01
+
+# Ghostty cannot coordinate Ctrl-H/J/K/L with Neovim's smart-splits integration.
+# Keep those keys available to Neovim and use the leader for Ghostty panes.
+keybind = ctrl+a>h=goto_split:left
+keybind = ctrl+a>j=goto_split:down
+keybind = ctrl+a>k=goto_split:up
+keybind = ctrl+a>l=goto_split:right
+
+# Uppercase H/J/K/L resize Ghostty panes by 40 pixels
+keybind = ctrl+a>shift+h=resize_split:left,40
+keybind = ctrl+a>shift+j=resize_split:down,40
+keybind = ctrl+a>shift+k=resize_split:up,40
+keybind = ctrl+a>shift+l=resize_split:right,40
+
+# Optional direct bindings matching WezTerm more literally.
+# Leave these commented so Ctrl-H/J/K/L and Ctrl-Shift-H/J/K/L reach Neovim.
+#
+# keybind = ctrl+h=goto_split:left
+# keybind = ctrl+j=goto_split:down
+# keybind = ctrl+k=goto_split:up
+# keybind = ctrl+l=goto_split:right
+# keybind = ctrl+shift+h=resize_split:left,40
+# keybind = ctrl+shift+j=resize_split:down,40
+# keybind = ctrl+shift+k=resize_split:up,40
+# keybind = ctrl+shift+l=resize_split:right,40

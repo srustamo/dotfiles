@@ -3,3 +3,7 @@ if [[ -f ~/.profile ]]; then
 fi
 
 export PATH="$HOME/.cargo/bin:$PATH"
+
+# >>> Codex installer >>>
+export PATH="/Users/srmbp2/.local/bin:$PATH"
+# <<< Codex installer <<<

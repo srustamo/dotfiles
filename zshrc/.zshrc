@@ -131,10 +131,12 @@ zstyle -e ':completion:*:default' list-colors 'reply=("${PREFIX:+=(#bi)($PREFIX:
 
 #26_06_2015
 #https://github.com/clvv/fasd
-# eval "$(fasd --init auto)"
+#2026-07-23
+export _FASD_BACKENDS="viminfo history"
+eval "$(fasd --init auto)"
 # 2026-07-16
 eval "$(zoxide init zsh)"
-# alias v='f -e vim' # quick opening files with vim
+alias v='f -e vim' # quick opening files with vim
 #alias m='f -e mplayer' # quick opening files with mplayer
 #alias o='a -e xdg-open' # quick opening files with xdg-open
 #

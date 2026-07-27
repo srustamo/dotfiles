@@ -37,7 +37,6 @@
 " vim-commentary
 " vim-fugitive
 " vim-gitgutter
-" vim-minimap
 " vim-orgmode
 " vim-speeddating
 " vim-unimpaired
@@ -45,10 +44,13 @@
 " vim-which-key
 " vim-xkbswitch
 	call add(g:pathogen_disabled, 'vim-xkbswitch')
+	let g:vimwiki_conceallevel = 0
+	let g:markdown_syntax_conceal = 0
+	let g:vim_markdown_conceal = 0
+	
 	execute pathogen#infect()
 	syntax on
 	filetype plugin indent on
-
 	
 " map f <Plug>Sneak_s
 " map F <Plug>Sneak_S
@@ -69,6 +71,8 @@
 	"7 Mar 2014
 	set hidden
 	set belloff=all
+	set wrap
+	set linebreak
 "Windows
 	"undoquit.vim plugin Sat Dec  2 01:03:25 2017 in submodule
 	"Fri 15 May 2020 01:24:09 PM +05
@@ -1146,7 +1150,6 @@ let g:fzf_vim_statusline = 0
 "Lightline
 "{{{
 "
-set rtp+=~/dotfiles/vim/.vim/bundle/onehalf/vim
 function! LightlineFilename()
 	" return winwidth(0) > 120 ? '' : ('' != expand('%:p') ? expand('%:p') : '[No Name]')
 	return expand('%:t') !=# '' ? expand('%:t') : '[No Name]'
@@ -1226,3 +1229,11 @@ command! FZFMru call fzf#run({
 \  'sink':    'e',
 \  'options': '-m -x +s',
 \  'down':    '40%'})
+
+if has('clipboard') || executable('pbcopy') || executable('xclip') || executable('wl-copy')
+    set clipboard=unnamed,unnamedplus
+endif
+
+if has('nvim')
+    lua require('nvim-extras')
+endif

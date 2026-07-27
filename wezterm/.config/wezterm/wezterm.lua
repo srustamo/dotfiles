@@ -9,38 +9,147 @@ end)
 
 local config = wezterm.config_builder()
 
+--------------------------------------------
+--- Theme
+--------------------------------------------
+
+local scheme_name = 'Solarized Light (Gogh)'
+local scheme = wezterm.color.get_builtin_schemes()[scheme_name]
+
+config.color_scheme = scheme_name
+
+config.colors = {
+    tab_bar = {
+        background = scheme.background,
+
+        active_tab = {
+            bg_color = scheme.background,
+            fg_color = scheme.foreground,
+            intensity = 'Bold',
+            underline = 'None',
+            italic = false,
+            strikethrough = false,
+        },
+
+        inactive_tab = {
+            bg_color = scheme.background,
+            fg_color = scheme.ansi[4],
+        },
+
+        inactive_tab_hover = {
+            bg_color = scheme.background,
+            fg_color = scheme.foreground,
+            italic = true,
+        },
+
+        new_tab = {
+            bg_color = scheme.background,
+            fg_color = scheme.ansi[4],
+        },
+
+        new_tab_hover = {
+            bg_color = scheme.background,
+            fg_color = scheme.foreground,
+            italic = true,
+        },
+    },
+
+    copy_mode_active_highlight_fg = { AnsiColor = 'Black' },
+    copy_mode_active_highlight_bg = { AnsiColor = 'White' },
+    copy_mode_inactive_highlight_bg = { Color = '#52ad70' },
+    copy_mode_inactive_highlight_fg = { AnsiColor = 'White' },
+}
+-- 2026-07-17 old config.colors
+-- config.colors = {
+--     tab_bar = {
+--         -- The color of the strip that goes along the top of the window
+--         -- (does not apply when fancy tab bar is in use)
+--         background = '#0b0022',
+
+--         -- The active tab is the one that has focus in the window
+--         active_tab = {
+--             -- The color of the background area for the tab
+--             bg_color = '#2b2042',
+--             -- The color of the text for the tab
+--             fg_color = '#c0c0c0',
+
+--             -- Specify whether you want "Half", "Normal" or "Bold" intensity for the
+--             -- label shown for this tab.
+--             -- The default is "Normal"
+--             intensity = 'Normal',
+
+--             -- Specify whether you want "None", "Single" or "Double" underline for
+--             -- label shown for this tab.
+--             -- The default is "None"
+--             underline = 'None',
+
+--             -- Specify whether you want the text to be italic (true) or not (false)
+--             -- for this tab.  The default is false.
+--             italic = false,
+
+--             -- Specify whether you want the text to be rendered with strikethrough (true)
+--             -- or not for this tab.  The default is false.
+--             strikethrough = false,
+--         },
+
+--         -- Inactive tabs are the tabs that do not have focus
+--         inactive_tab = {
+--             bg_color = '#1b1032',
+--             fg_color = '#808080',
+
+--             -- The same options that were listed under the `active_tab` section above
+--             -- can also be used for `inactive_tab`.
+--         },
+
+--         -- You can configure some alternate styling when the mouse pointer
+--         -- moves over inactive tabs
+--         inactive_tab_hover = {
+--             bg_color = '#3b3052',
+--             fg_color = '#909090',
+--             italic = true,
+
+--             -- The same options that were listed under the `active_tab` section above
+--             -- can also be used for `inactive_tab_hover`.
+--         },
+
+--         -- The new tab button that let you create new tabs
+--         new_tab = {
+--             bg_color = '#1b1032',
+--             fg_color = '#808080',
+
+--             -- The same options that were listed under the `active_tab` section above
+--             -- can also be used for `new_tab`.
+--         },
+
+--         -- You can configure some alternate styling when the mouse pointer
+--         -- moves over the new tab button
+--         new_tab_hover = {
+--             bg_color = '#3b3052',
+--             fg_color = '#909090',
+--             italic = true,
+
+--             -- The same options that were listed under the `active_tab` section above
+--             -- can also be used for `new_tab_hover`.
+--         },
+--     },
+--     copy_mode_active_highlight_fg = { AnsiColor = 'Black' },
+--     copy_mode_active_highlight_bg = { AnsiColor = 'White' },
+--     copy_mode_inactive_highlight_bg = { Color = '#52ad70' },
+--     copy_mode_inactive_highlight_fg = { AnsiColor = 'White' },
+-- }
+--------------------------------------------------
+-- General configuration
+--------------------------------------------------
 local function is_vim(pane)
     -- this is set by the plugin, and unset on ExitPre in Neovim
     return pane:get_user_vars().IS_NVIM == "true"
 end
 
-wezterm.on("update-status", function(window, pane)
-    local our_tab = pane:tab()
-    local is_zoomed = false
-    if our_tab ~= nil then
-        for _, pane_attributes in pairs(our_tab:panes_with_info()) do
-            is_zoomed = pane_attributes['is_zoomed'] or is_zoomed
-        end
-    end
-    if is_zoomed then
-        window:set_right_status(wezterm.format {
-            -- { Attribute = { Underline = 'Single' } }, -- comma here
-            -- { Attribute = { Italic = true } },        -- comma here
-            -- { Background = { Color = 'hsla(0, 0, 0, .05)' } }, -- comma here
-            { Foreground = { Color = 'yellow' } }, -- comma here
-            { Text = 'Z ' }                        -- no comma on last element
-        })
-        wezterm.emit("force-tabs-shown", window, pane)
-    else
-        window:set_right_status("")
-    end
-end)
 
-config.font = wezterm.font "PragmataPro Nerd Font"
+config.font = wezterm.font "Iosevka Nerd Font Mono"
 config.font_size = 14
--- -- config.color_scheme = 'Dracula (Official)'
+-- config.color_scheme = 'Dracula (Official)'
 -- config.color_scheme = 'Solarized (light) (terminal.sexy)'
-config.color_scheme = 'Solarized Light (Gogh)'
 config.window_decorations = "RESIZE|MACOS_FORCE_DISABLE_SHADOW"
 config.window_decorations = "RESIZE"
 
@@ -66,84 +175,6 @@ config.window_frame = {
     -- The overall background color of the tab bar when
     -- the window is not focused
     inactive_titlebar_bg = '#333333',
-}
-
-config.colors = {
-    tab_bar = {
-        -- The color of the strip that goes along the top of the window
-        -- (does not apply when fancy tab bar is in use)
-        background = '#0b0022',
-
-        -- The active tab is the one that has focus in the window
-        active_tab = {
-            -- The color of the background area for the tab
-            bg_color = '#2b2042',
-            -- The color of the text for the tab
-            fg_color = '#c0c0c0',
-
-            -- Specify whether you want "Half", "Normal" or "Bold" intensity for the
-            -- label shown for this tab.
-            -- The default is "Normal"
-            intensity = 'Normal',
-
-            -- Specify whether you want "None", "Single" or "Double" underline for
-            -- label shown for this tab.
-            -- The default is "None"
-            underline = 'None',
-
-            -- Specify whether you want the text to be italic (true) or not (false)
-            -- for this tab.  The default is false.
-            italic = false,
-
-            -- Specify whether you want the text to be rendered with strikethrough (true)
-            -- or not for this tab.  The default is false.
-            strikethrough = false,
-        },
-
-        -- Inactive tabs are the tabs that do not have focus
-        inactive_tab = {
-            bg_color = '#1b1032',
-            fg_color = '#808080',
-
-            -- The same options that were listed under the `active_tab` section above
-            -- can also be used for `inactive_tab`.
-        },
-
-        -- You can configure some alternate styling when the mouse pointer
-        -- moves over inactive tabs
-        inactive_tab_hover = {
-            bg_color = '#3b3052',
-            fg_color = '#909090',
-            italic = true,
-
-            -- The same options that were listed under the `active_tab` section above
-            -- can also be used for `inactive_tab_hover`.
-        },
-
-        -- The new tab button that let you create new tabs
-        new_tab = {
-            bg_color = '#1b1032',
-            fg_color = '#808080',
-
-            -- The same options that were listed under the `active_tab` section above
-            -- can also be used for `new_tab`.
-        },
-
-        -- You can configure some alternate styling when the mouse pointer
-        -- moves over the new tab button
-        new_tab_hover = {
-            bg_color = '#3b3052',
-            fg_color = '#909090',
-            italic = true,
-
-            -- The same options that were listed under the `active_tab` section above
-            -- can also be used for `new_tab_hover`.
-        },
-    },
-    copy_mode_active_highlight_fg = { AnsiColor = 'Black' },
-    copy_mode_active_highlight_bg = { AnsiColor = 'White' },
-    copy_mode_inactive_highlight_bg = { Color = '#52ad70' },
-    copy_mode_inactive_highlight_fg = { AnsiColor = 'White' },
 }
 
 config.initial_rows = 50
@@ -410,5 +441,51 @@ end
 
 config.status_update_interval = 10000
 
----
+--------------------------------------------------
+-- Events
+--------------------------------------------------
+wezterm.on('format-tab-title', function(tab)
+    local title = tab.active_pane.title
+
+    if tab.is_active then
+        return {
+            { Foreground = { Color = '#268bd2' } }, -- Solarized blue
+            { Text = '● ' },
+
+            { Foreground = { Color = '#586e75' } }, -- base01
+            { Text = title .. '  ' },
+        }
+    end
+
+    return {
+        { Foreground = { Color = '#93a1a1' } }, -- base1
+        { Text = '○ ' },
+
+        { Foreground = { Color = '#93a1a1' } },
+        { Text = title .. '  ' },
+    }
+end)
+
+wezterm.on("update-status", function(window, pane)
+    local our_tab = pane:tab()
+    local is_zoomed = false
+    if our_tab ~= nil then
+        for _, pane_attributes in pairs(our_tab:panes_with_info()) do
+            is_zoomed = pane_attributes['is_zoomed'] or is_zoomed
+        end
+    end
+    if is_zoomed then
+        window:set_right_status(wezterm.format {
+            -- { Attribute = { Underline = 'Single' } }, -- comma here
+            -- { Attribute = { Italic = true } },        -- comma here
+            -- { Background = { Color = 'hsla(0, 0, 0, .05)' } }, -- comma here
+            { Foreground = { Color = '#268bd2' } }, -- comma here
+            { Text = 'Z ' }                        -- no comma on last element
+        })
+        wezterm.emit("force-tabs-shown", window, pane)
+    else
+        window:set_right_status("")
+    end
+end)
+
 return config

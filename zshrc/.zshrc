@@ -134,6 +134,8 @@ zstyle -e ':completion:*:default' list-colors 'reply=("${PREFIX:+=(#bi)($PREFIX:
 #2026-07-23
 export _FASD_BACKENDS="viminfo history"
 eval "$(fasd --init auto)"
+unalias z 2>/dev/null
+
 # 2026-07-16
 eval "$(zoxide init zsh)"
 alias v='f -e vim' # quick opening files with vim

@@ -3,7 +3,6 @@ if [[ -f ~/.profile ]]; then
 fi
 
 export PATH="$HOME/.cargo/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
-# >>> Codex installer >>>
-export PATH="/Users/srmbp2/.local/bin:$PATH"
-# <<< Codex installer <<<
+eval "$(/opt/homebrew/bin/brew shellenv zsh)"

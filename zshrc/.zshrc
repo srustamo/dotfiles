@@ -393,10 +393,20 @@ _gen_fzf_default_opts
 
 # Thu Sep 16 20:24:26 2021
 bindkey "ç" fzf-cd-widget
-export PATH="/usr/local/opt/ruby/bin:$PATH"
+# export PATH="/usr/local/opt/ruby/bin:$PATH"
+if command -v brew >/dev/null 2>&1 && brew list ruby >/dev/null 2>&1; then
+    export PATH="$(brew --prefix ruby)/bin:$PATH"
+fi
 
-if [ -f /usr/local/bin/nnn/quitcd/quitcd.bash_zsh ]; then
-    source /usr/share/nnn/quitcd/quitcd.bash_zsh
+# if [ -f /usr/local/bin/nnn/quitcd/quitcd.bash_zsh ]; then
+#     source /usr/share/nnn/quitcd/quitcd.bash_zsh
+# fi
+if command -v nnn >/dev/null 2>&1; then
+    NNN_QUITCD="$(brew --prefix nnn 2>/dev/null)/share/nnn/quitcd/quitcd.bash_zsh"
+
+    if [[ -f "$NNN_QUITCD" ]]; then
+        source "$NNN_QUITCD"
+    fi
 fi
 
 if [ -f ~/dotfiles/nnn/nnn.zsh ]; then

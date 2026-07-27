@@ -6,14 +6,18 @@
 #fi
 
 [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
-export PATH=~/bin:$PATH
+export PATH="$HOME/bin:$PATH"
 export PATH=/opt/local/bin:/opt/local/sbin:$PATH
 export PATH=/usr/local/bin:$PATH
 export PATH=/usr/local/sbin:$PATH
-export SHELL="/usr/local/bin/zsh"
-# enable Homebrew coreutils
-export PATH="/usr/local/opt/coreutils/libexec/gnubin:$PATH"
-export MANPATH="/usr/local/opt/coreutils/libexec/gnuman:$MANPATH"
+# Enable Homebrew coreutils without assuming Intel or Apple Silicon prefix.
+if command -v brew >/dev/null 2>&1; then
+    COREUTILS_PREFIX="$(brew --prefix coreutils 2>/dev/null)"
+    if [[ -n "$COREUTILS_PREFIX" ]]; then
+        export PATH="$COREUTILS_PREFIX/libexec/gnubin:$PATH"
+        export MANPATH="$COREUTILS_PREFIX/libexec/gnuman${MANPATH:+:$MANPATH}"
+    fi
+fi
 # ruby related 
 # 08_07_2015 https://gorails.com/setup/osx/10.9-mavericks
 if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi

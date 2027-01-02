@@ -442,6 +442,10 @@ grid = {
     { key = 'e',     unit = hs.geometry.rect(1/3, 0, 1/3, 1) },
     { key = 'r',     unit = hs.geometry.rect(2/3, 0, 1/3, 1) },
 
+    { key = 's',     unit = hs.geometry.rect(0,   0, 2/3, 1) },
+    { key = 'd',     unit = hs.geometry.rect(1/6, 0, 2/3, 1) },
+    { key = 'f',     unit = hs.geometry.rect(1/3, 0, 2/3, 1) },
+
     { key = 'y',     unit = hs.geometry.rect(0, 0, 0.5, 0.5) },
     { key = 'u',     unit = hs.geometry.rect(0.5, 0, 0.5, 0.5) },
     { key = 'n',     unit = hs.geometry.rect(0, 0.5, 0.5, 0.5) },

@@ -364,6 +364,10 @@ i:bind('', 't', function()
     hs.application.launchOrFocus('Telegram Lite')
     i:exit()
 end)
+i:bind('', 'g', function()
+    hs.application.launchOrFocus('ghostty')
+    i:exit()
+end)
 
 -- -- k:bind('', 'I', 'Select app',function()
 -- --   -- Launch applications
@@ -535,6 +539,7 @@ hs.hotkey.bind(mash, '3', function() MoveWindowToSpace(3) end)
 ----------------------------------------------------
 -- Whisper Dictation
 ----------------------------------------------------
+--[[
 print("=== INIT STARTED ===")
 
 local host = "http://127.0.0.1:8765"
@@ -664,3 +669,4 @@ end)
 
 
 hs.alert.show("DICTATION LOADED")
+]]
